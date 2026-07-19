@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monarch - Elite Configuration Matrix</title>
+    <style>
+        :root {
+            --bg-main: #02040a;
+            --bg-card: #090e1a;
+            --bg-card-inner: #030712;
+            --bg-input: #0f172a;
+            --accent: #38bdf8;
+            --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #0369a1 100%);
+            --accent-glow: rgba(56, 189, 248, 0.45);
+            --border: #1e293b;
+            --border-hover: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(3, 105, 161, 0.08) 0px, transparent 50%);
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 1150px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: var(--accent-gradient);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        header h1 {
+            font-size: 72px;
+            font-weight: 900;
+            letter-spacing: 24px;
+            margin: 0 0 10px 0;
+            padding-left: 24px;
+            color: #ffffff;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px var(--accent-glow));
+            animation: pulse-glow 4s ease-in-out infinite alternate;
+        }
+
+        header p {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--accent);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        @keyframes pulse-glow {
+            from { filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.4)); }
+            to { filter: drop-shadow(0 0 30px rgba(56, 189, 248, 0.8)); }
+        }
+
+        .config-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        .section-card {
+            background: var(--bg-card-inner);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .section-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .full-width-card {
+            grid-column: span 2;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 12px;
+        }
+
+        .option-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .option-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .option-info {
+            max-width: 68%;
+        }
+
+        .option-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .option-desc {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        input[type="text"], input[type="number"], select, textarea {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            width: 120px;
+            text-align: center;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+            background-color: #131e35;
+        }
+
+        input.wide-input {
+            width: 100%;
+            text-align: left;
+            box-sizing: border-box;
+            padding: 12px 16px;
+        }
+
+        .slot-select {
+            width: 180px;
+            text-align: left;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #1e293b;
+            transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 34px;
+            border: 1px solid var(--border);
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 3px;
+            background-color: #cbd5e1;
+            transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background: var(--accent-gradient);
+            border-color: #38bdf8;
+            box-shadow: 0 0 14px var(--accent-glow);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+            background-color: #ffffff;
+        }
+
+        .matrix-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            width: 100%;
+            margin-top: 15px;
+            background: rgba(15, 23, 42, 0.4);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .matrix-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-main);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .matrix-item input {
+            accent-color: var(--accent);
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+        }
+
+        /* 💾 HIGH VISIBILITY CENTER LAYOUT ACTIONS CONTAINER */
+        .action-container {
+            grid-column: span 2;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            padding: 45px 0 15px 0;
+            width: 100%;
+        }
+
+        /* 🔥 MASSIVE STANDOUT SUBMIT BUTTONS */
+        .compile-btn {
+            flex: 1;
+            max-width: 480px;
+            padding: 26px 40px;
+            border-radius: 16px;
+            font-weight: 900;
+            font-size: 18px;
+            letter-spacing: 3px;
+            cursor: pointer;
+            border: none;
+            text-transform: uppercase;
+            color: #ffffff;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-matrix {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 50%, #0369a1 100%);
+            box-shadow: 0 0 40px rgba(14, 165, 233, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border: 1px solid #38bdf8;
+        }
+
+        .btn-matrix:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 60px rgba(56, 189, 248, 0.9);
+            background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 50%, #0284c7 100%);
+        }
+
+        .btn-anim {
+            background: linear-gradient(135deg, #a855f7 0%, #7e22ce 50%, #6b21a8 100%);
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border: 1px solid #c084fc;
+        }
+
+        .btn-anim:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 60px rgba(192, 132, 252, 0.9);
+            background: linear-gradient(135deg, #c084fc 0%, #a855f7 50%, #7e22ce 100%);
+        }
+
+        .compile-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s ease;
+        }
+
+        .compile-btn:hover::before {
+            left: 100%;
+        }
+
+        .compile-btn:active {
+            transform: translateY(-1px) scale(0.96);
+        }
+
+        .output-wrapper {
+            grid-column: span 2;
+            margin-top: 35px;
+            display: none;
+            background: #02040a;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .output-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        .btn-copy {
+            background: #1e293b;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 18px;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+        }
+
+        .btn-copy:hover {
+            background: var(--accent);
+            color: #000000;
+            border-color: var(--accent);
+        }
+
+        textarea.code-box {
+            width: 100%;
+            height: 280px;
+            background: #040711;
+            border: 1px solid #141f36;
+            border-radius: 8px;
+            color: #38bdf8;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 12px;
+            text-align: left;
+            padding: 18px;
+            resize: none;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 900px) {
+            .config-grid { grid-template-columns: 1fr; }
+            .full-width-card, .action-container, .output-wrapper { grid-column: span 1; }
+            .action-container { flex-direction: column; gap: 16px; }
+            .compile-btn { max-width: 100%; width: 100%; padding: 22px 30px; }
+            header h1 { font-size: 44px; letter-spacing: 10px; }
+            .wrapper { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <header>
+        <h1>monarch</h1>
+        <p>Premium Engine Configurator</p>
+    </header>
+
+    <div class="config-grid">
+        <!-- AIMBOT SETTINGS -->
+        <div class="section-card">
+            <div class="section-title">✦ Aimbot Settings</div>
+            
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Active Lock</div>
+                    <div class="option-desc">Enables or disables camera locking routines.</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="aimbotActive" checked><span class="slider"></span></label>
+            </div>
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Activation Keybind</div>
+                    <div class="option-desc">Keybind maintained to trigger track loop.</div>
+                </div>
+                <input type="text" id="aimbotKeybind" value="J">
+            </div>
+
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Snappiness</div>
+                    <div class="option-desc">Camera interpolation speed smoothing factor.</div>
+                </div>
+                <input type="number" id="aimbotSnappiness" step="0.0001" value="0.0085">
+            </div>
+
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Sticky Tracking</div>
+                    <div class="option-desc">Maintains camera target focus until key release.</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="aimbotSticky" checked><span class="slider"></span></label>
+            </div>
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Wall Check</div>
+                    <div class="option-desc">Validates structural and object visibility checks.</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="aimbotWallCheck" checked><span class="slider"></span></label>
+            </div>
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Aimbot Jump Factor</div>
+                    <div class="option-desc">Offset dynamic vector tracking when target jumps.</div>
+                </div>
+                <input type="number" id="aimbotJump" step="0.001" value="8.234">
+            </div>
+
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Aimbot Fall Factor</div>
+                    <div class="option-desc">Offset dynamic vector tracking when target falls.</div>
+                </div>
+                <input type="number" id="aimbotFall" step="0.001" value="0.255">
+            </div>
+        </div>
+
+        <!-- SILENT AIM SETTINGS -->
+        <div class="section-card">
+            <div class="section-title">✦ Silent Aim Settings</div>
+
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Silent Aim Engine</div>
+                    <div class="option-desc">Redirects projectiles without camera displacement.</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="silentActive"><span class="slider"></span></label>
+            </div>
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Bullet Redirection</div>
+                    <div class="option-desc">Forces algorithmic tracking trajectories.</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="silentRedirection" checked><span class="slider"></span></label>
+            </div>
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Velocity Predictions</div>
+                    <div class="option-desc">Ping compensation lead distance coefficient.</div>
+                </div>
+                <input type="number" id="silentPredictions" step="0.001" value="0.125">
+            </div>
+
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">FOV Radius</div>
+                    <div class="option-desc">Maximum screen radius allocation window.</div>
+                </div>
+                <input type="number" id="silentFovRadius" value="100">
+            </div>
+
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Silent Jump Vector</div>
+                    <div class="option-desc">Offset calibration applied when target jumps.</div>
+                </div>
+                <input type="number" id="silentJump" step="0.0001" value="0.0145">
+            </div>
+
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Silent Fall Vector</div>
+                    <div class="option-desc">Offset calibration applied when target falls.</div>
+                </div>
+                <input type="number" id="silentFall" step="0.0001" value="0.144">
+            </div>
+        </div>
+
+        <!-- TRIGGERBOT SETTINGS -->
+        <div class="section-card">
+            <div class="section-title">✦ Triggerbot Settings</div>
+
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Enable Triggerbot</div>
+                    <div class="option-desc">Automatically fires weapon when crosshair intercepts.</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="triggerEnabled" checked><span class="slider"></span></label>
+            </div>
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Simulate Click Action</div>
+                    <div class="option-desc">Sends standard hardware input clicks.</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="triggerSimClick" checked><span class="slider"></span></label>
+            </div>
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Hit Probability (%)</div>
+                    <div class="option-desc">Calculated threshold accuracy limit.</div>
+                </div>
+                <input type="number" id="triggerHitChance" value="65">
+            </div>
+
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Execution Style Mode</div>
+                    <div class="option-desc">Choose between standard hold or toggle key loops.</div>
+                </div>
+                <select id="triggerMode"><option value="Hold">Hold</option><option value="Toggle">Toggle</option></select>
+            </div>
+
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Scan Boundary Shape</div>
+                    <div class="option-desc">Geometry configuration field map.</div>
+                </div>
+                <select id="triggerFovType"><option value="Circle">Circle</option><option value="Square">Square</option></select>
+            </div>
+
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Anti-Curve Calculations</div>
+                    <div class="option-desc">Maintains high precision tracking curves.</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="triggerAntiCurve" checked><span class="slider"></span></label>
+            </div>
+        </div>
+
+        <!-- VISUAL ENGINE PROPERTIES -->
+        <div class="section-card">
+            <div class="section-title">✦ Visual Engine Properties</div>
+
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">ESP Suite Mastery</div>
+                    <div class="option-desc">Master switch overlay renderer framework.</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="espEnabled"><span class="slider"></span></label>
+            </div>
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Structural 2D Boxes</div>
+                    <div class="option-desc">Renders orientation tracking squares around players.</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="espBox"><span class="slider"></span></label>
+            </div>
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Account Names / Health</div>
+                    <div class="option-desc">Renders interface strings above entities.</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="espNames"><span class="slider"></span></label>
+            </div>
+        </div>
+
+        <!-- ADVANCED STATE FILTERS -->
+        <div class="section-card">
+            <div class="section-title">✦ Advanced State Filters</div>
+
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Self Knock Check</div>
+                    <div class="option-desc">Bypasses processes entirely if local character drops down.</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="condSelf" checked><span class="slider"></span></label>
+            </div>
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Death Check</div>
+                    <div class="option-desc">Terminates system tracking threads if local entity dies.</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="condKO" checked><span class="slider"></span></label>
+            </div>
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Camera Check</div>
+                    <div class="option-desc">Aimbot only locks in First Person or Shift-Locked views.</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="camCheck" checked><span class="slider"></span></label>
+            </div>
+        </div>
+
+        <!-- VOLUMETRIC HITBOX ENGINE -->
+        <div class="section-card">
+            <div class="section-title">✦ Volumetric Hitbox Engine</div>
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Enable Expander Matrix</div>
+                    <div class="option-desc">Artificially shifts and enlarges priority structural meshes inside your engine instances.</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="hitboxEnabled" checked><span class="slider"></span></label>
+            </div>
+            <div class="matrix-container">
+                <div class="matrix-item"><input type="checkbox" id="hb_Head"> Head Node</div>
+                <div class="matrix-item"><input type="checkbox" id="hb_UpperTorso"> Upper Torso</div>
+                <div class="matrix-item"><input type="checkbox" id="hb_LowerTorso"> Lower Torso</div>
+                <div class="matrix-item"><input type="checkbox" id="hb_HRP" checked> Humanoid Root Part</div>
+            </div>
+        </div>
+
+        <!-- MISCELLANEOUS AUTOMATION SYSTEMS -->
+        <div class="section-card full-width-card">
+            <div class="section-title">✦ Miscellaneous Automation Systems</div>
+            
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Hotbar Inventory Slot 1</div>
+                    <div class="option-desc">Primary focus inventory slot weapon.</div>
+                </div>
+                <select id="slot1" class="slot-select">
+                    <option value="[Double-Barrel SG]">[Double-Barrel SG]</option>
+                    <option value="[Revolver]">[Revolver]</option>
+                    <option value="[TacticalShotgun]">[TacticalShotgun]</option>
+                    <option value="[Shotgun]">[Shotgun]</option>
+                    <option value="[knife]">[knife]</option>
+                </select>
+            </div>
+
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Hotbar Inventory Slot 2</div>
+                    <div class="option-desc">Secondary focus inventory slot weapon.</div>
+                </div>
+                <select id="slot2" class="slot-select">
+                    <option value="[Double-Barrel SG]">[Double-Barrel SG]</option>
+                    <option value="[Revolver]" selected>[Revolver]</option>
+                    <option value="[TacticalShotgun]">[TacticalShotgun]</option>
+                    <option value="[Shotgun]">[Shotgun]</option>
+                    <option value="[knife]">[knife]</option>
+                </select>
+            </div>
+
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Hotbar Inventory Slot 3</div>
+                    <div class="option-desc">Tertiary focus inventory slot weapon.</div>
+                </div>
+                <select id="slot3" class="slot-select">
+                    <option value="[Double-Barrel SG]">[Double-Barrel SG]</option>
+                    <option value="[Revolver]">[Revolver]</option>
+                    <option value="[TacticalShotgun]" selected>[TacticalShotgun]</option>
+                    <option value="[Shotgun]">[Shotgun]</option>
+                    <option value="[knife]">[knife]</option>
+                </select>
+            </div>
+
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Hotbar Inventory Slot 4</div>
+                    <div class="option-desc">Quaternary focus inventory slot item.</div>
+                </div>
+                <select id="slot4" class="slot-select">
+                    <option value="[Double-Barrel SG]">[Double-Barrel SG]</option>
+                    <option value="[Revolver]">[Revolver]</option>
+                    <option value="[TacticalShotgun]">[TacticalShotgun]</option>
+                    <option value="[Shotgun]" selected>[Shotgun]</option>
+                    <option value="[knife]">[knife]</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- USER PREFERENCES -->
+        <div class="section-card full-width-card">
+            <div class="section-title">✦ User Preferences</div>
+            <div class="option-row">
+                <div class="option-info">
+                    <div class="option-label">Profile Name</div>
+                    <div class="option-desc">Enter the name for this configuration profile.</div>
+                </div>
+                <div style="flex-grow: 1; margin-left: 40px;">
+                    <input type="text" id="profileName" class="wide-input" placeholder="e.g. My Custom Layout">
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAR SCRIPT SETTINGS -->
+        <div class="section-card full-width-card" style="border-color: #c084fc40; background: linear-gradient(180deg, var(--bg-card-inner) 0%, #c084fc03 100%);">
+            <div class="section-title" style="color: #c084fc;">👥 ✦ Char Script Settings</div>
+
+            <div class="config-grid" style="grid-template-columns: 1fr 1fr; gap: 24px;">
+                <div>
+                    <div class="option-row">
+                        <div class="option-info">
+                            <div class="option-label">Default Target User</div>
+                            <div class="option-desc">Username loaded automatically upon injection fallback loop.</div>
+                        </div>
+                        <input type="text" id="animTargetUser" value="crimewatch5" class="wide-input" style="width: 140px;">
+                    </div>
+
+                    <div class="option-row">
+                        <div class="option-info">
+                            <div class="option-label">Headless Toggle</div>
+                            <div class="option-desc">Instantly hides and clears local player head geometries.</div>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="headlessToggle"><span class="slider"></span></label>
+                    </div>
+                    <div class="option-row">
+                        <div class="option-info">
+                            <div class="option-label">Remove All Hair</div>
+                            <div class="option-desc">Flushes all structural accessory attachments on start.</div>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="removeAllHair"><span class="slider"></span></label>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="option-row">
+                        <div class="option-info">
+                            <div class="option-label">Idle Stance Animation</div>
+                            <div class="option-desc">Primary ground stationary baseline configuration.</div>
+                        </div>
+                        <select id="animIdle" style="width: 140px;">
+                            <option value="zombie" selected>Zombie</option>
+                            <option value="ninja">Ninja</option>
+                            <option value="mage">Mage</option>
+                            <option value="werewolf">Werewolf</option>
+                            <option value="default">Default</option>
+                        </select>
+                    </div>
+
+                    <div class="option-row">
+                        <div class="option-info">
+                            <div class="option-label">Walking Translation</div>
+                            <div class="option-desc">Horizontal tracking stride composition asset style.</div>
+                        </div>
+                        <select id="animWalk" style="width: 140px;">
+                            <option value="zombie" selected>Zombie</option>
+                            <option value="ninja">Ninja</option>
+                            <option value="mage">Mage</option>
+                            <option value="werewolf">Werewolf</option>
+                            <option value="default">Default</option>
+                        </select>
+                    </div>
+
+                    <div class="option-row">
+                        <div class="option-info">
+                            <div class="option-label">Running Engine Acceleration</div>
+                            <div class="option-desc">High velocity movement physics style mapping.</div>
+                        </div>
+                        <select id="animRun" style="width: 140px;">
+                            <option value="zombie" selected>Zombie</option>
+                            <option value="ninja">Ninja</option>
+                            <option value="mage">Mage</option>
+                            <option value="werewolf">Werewolf</option>
+                            <option value="default">Default</option>
+                        </select>
+                    </div>
+
+                    <div class="option-row">
+                        <div class="option-info">
+                            <div class="option-label">Jumping Displacement</div>
+                            <div class="option-desc">Ascending vertical physics vector frame tracking.</div>
+                        </div>
+                        <select id="animJump" style="width: 140px;">
+                            <option value="zombie">Zombie</option>
+                            <option value="ninja">Ninja</option>
+                            <option value="mage">Mage</option>
+                            <option value="werewolf">Werewolf</option>
+                            <option value="default" selected>Default</option>
+                        </select>
+                    </div>
+
+                    <div class="option-row">
+                        <div class="option-info">
+                            <div class="option-label">Falling Gravity Alignment</div>
+                            <div class="option-desc">Descending physics drop simulation animation node.</div>
+                        </div>
+                        <select id="animFall" style="width: 140px;">
+                            <option value="zombie">Zombie</option>
+                            <option value="ninja">Ninja</option>
+                            <option value="mage">Mage</option>
+                            <option value="werewolf">Werewolf</option>
+                            <option value="default" selected>Default</option>
+                        </select>
+                    </div>
+
+                    <div class="option-row">
+                        <div class="option-info">
+                            <div class="option-label">Climbing Interface Style</div>
+                            <div class="option-desc">Ladder and vertical grid surface ascension setup.</div>
+                        </div>
+                        <select id="animClimb" style="width: 140px;">
+                            <option value="zombie">Zombie</option>
+                            <option value="ninja">Ninja</option>
+                            <option value="mage">Mage</option>
+                            <option value="werewolf">Werewolf</option>
+                            <option value="default" selected>Default</option>
+                        </select>
+                    </div>
+
+                    <div class="option-row">
+                        <div class="option-info">
+                            <div class="option-label">Swimming Physics Staging</div>
+                            <div class="option-desc">Buoyancy coordinate fluid movement layout tracking.</div>
+                        </div>
+                        <select id="animSwim" style="width: 140px;">
+                            <option value="zombie">Zombie</option>
+                            <option value="ninja">Ninja</option>
+                            <option value="mage">Mage</option>
+                            <option value="werewolf">Werewolf</option>
+                            <option value="default" selected>Default</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="action-container">
+        <button class="compile-btn btn-matrix" onclick="compileCheatMatrix()">Copy Script</button>
+        <button class="compile-btn btn-anim" onclick="compileAnimationRig()">Copy Char Script</button>
+    </div>
+
+    <div id="matrixOutputWrapper" class="output-wrapper">
+        <div class="output-header">
+            <span class="output-title">📋 Main Script Config Output</span>
+            <button class="btn-copy" onclick="copyToClipboard('matrixTargetArea')">Instant Copy</button>
+        </div>
+        <textarea id="matrixTargetArea" class="code-box" readonly></textarea>
+    </div>
+
+    <div id="animOutputWrapper" class="output-wrapper">
+        <div class="output-header">
+            <span class="output-title" style="color: #c084fc;">📋 Custom Char Script Luau Output</span>
+            <button class="btn-copy" onclick="copyToClipboard('animTargetArea')">Instant Copy</button>
+        </div>
+        <textarea id="animTargetArea" class="code-box" readonly></textarea>
+    </div>
+</div>
+
+<script>
+    function copyToClipboard(elementId) {
+        const copyText = document.getElementById(elementId);
+        copyText.select();
+        copyText.setSelectionRange(0, 99999);
+        navigator.clipboard.writeText(copyText.value);
+        alert("Code copied successfully to your clipboard!");
+    }
+
+    function compileCheatMatrix() {
+        document.getElementById('animOutputWrapper').style.display = 'none';
+        const wrapper = document.getElementById('matrixOutputWrapper');
+        const codeArea = document.getElementById('matrixTargetArea');
+
+        const values = {
+            aimbot: document.getElementById('aimbotActive').checked,
+            keybind: document.getElementById('aimbotKeybind').value,
+            snappiness: parseFloat(document.getElementById('aimbotSnappiness').value) || 0.0085,
+            sticky: document.getElementById('aimbotSticky').checked,
+            wallCheck: document.getElementById('aimbotWallCheck').checked,
+            aimbotJump: parseFloat(document.getElementById('aimbotJump').value) || 8.234,
+            aimbotFall: parseFloat(document.getElementById('aimbotFall').value) || 0.255,
+            silentActive: document.getElementById('silentActive').checked,
+            silentRedirection: document.getElementById('silentRedirection').checked,
+            silentPredictions: parseFloat(document.getElementById('silentPredictions').value) || 0.125,
+            silentFovRadius: parseInt(document.getElementById('silentFovRadius').value) || 100,
+            silentJump: parseFloat(document.getElementById('silentJump').value) || 0.0145,
+            silentFall: parseFloat(document.getElementById('silentFall').value) || 0.144,
+            trigger: document.getElementById('triggerEnabled').checked,
+            triggerSimClick: document.getElementById('triggerSimClick').checked,
+            triggerHitChance: parseInt(document.getElementById('triggerHitChance').value) || 65,
+            triggerMode: document.getElementById('triggerMode').value,
+            triggerFovType: document.getElementById('triggerFovType').value,
+            triggerAntiCurve: document.getElementById('triggerAntiCurve').checked,
+            esp: document.getElementById('espEnabled').checked,
+            espBox: document.getElementById('espBox').checked,
+            espNames: document.getElementById('espNames').checked,
+            condSelf: document.getElementById('condSelf').checked,
+            condKO: document.getElementById('condKO').checked,
+            camCheck: document.getElementById('camCheck').checked,
+            hitboxEnabled: document.getElementById('hitboxEnabled').checked,
+            hbHead: document.getElementById('hb_Head').checked,
+            hbUpper: document.getElementById('hb_UpperTorso').checked,
+            hbLower: document.getElementById('hb_LowerTorso').checked,
+            hbHRP: document.getElementById('hb_HRP').checked,
+            slot1: document.getElementById('slot1').value,
+            slot2: document.getElementById('slot2').value,
+            slot3: document.getElementById('slot3').value,
+            slot4: document.getElementById('slot4').value,
+            profile: document.getElementById('profileName').value.trim() || "Main Profile"
+        };
+
+        let luau = `-- Generated by Monarch Script Configurator [Profile: ${values.profile}]\n`;
+        luau += `_G.MonarchConfig = {\n`;
+        luau += `    Aimbot = {\n`;
+        luau += `        Enabled = ${values.aimbot},\n`;
+        luau += `        Keybind = "${values.keybind}",\n`;
+        luau += `        Smoothing = ${values.snappiness},\n`;
+        luau += `        Sticky = ${values.sticky},\n`;
+        luau += `        WallCheck = ${values.wallCheck},\n`;
+        luau += `        JumpFactor = ${values.aimbotJump},\n`;
+        luau += `        FallFactor = ${values.aimbotFall}\n`;
+        luau += `    },\n`;
+        luau += `    SilentAim = {\n`;
+        luau += `        Enabled = ${values.silentActive},\n`;
+        luau += `        Redirection = ${values.silentRedirection},\n`;
+        luau += `        Prediction = ${values.silentPredictions},\n`;
+        luau += `        Radius = ${values.silentFovRadius},\n`;
+        luau += `        JumpVector = ${values.silentJump},\n`;
+        luau += `        FallVector = ${values.silentFall}\n`;
+        luau += `    },\n`;
+        luau += `    Triggerbot = {\n`;
+        luau += `        Enabled = ${values.trigger},\n`;
+        luau += `        SimulateClick = ${values.triggerSimClick},\n`;
+        luau += `        HitChance = ${values.triggerHitChance},\n`;
+        luau += `        Mode = "${values.triggerMode}",\n`;
+        luau += `        FovType = "${values.triggerFovType}",\n`;
+        luau += `        AntiCurve = ${values.triggerAntiCurve}\n`;
+        luau += `    },\n`;
+        luau += `    Visuals = {\n`;
+        luau += `        ESP = ${values.esp},\n`;
+        luau += `        Boxes = ${values.espBox},\n`;
+        luau += `        Names = ${values.espNames}\n`;
+        luau += `    },\n`;
+        luau += `    Filters = {\n`;
+        luau += `        SelfKnock = ${values.condSelf},\n`;
+        luau += `        DeathCheck = ${values.condKO},\n`;
+        luau += `        CameraCheck = ${values.camCheck}\n`;
+        luau += `    },\n`;
+        luau += `    HitboxEngine = {\n`;
+        luau += `        Enabled = ${values.hitboxEnabled},\n`;
+        luau += `        Nodes = { Head = ${values.hbHead}, UpperTorso = ${values.hbUpper}, LowerTorso = ${values.hbLower}, HumanoidRootPart = ${values.hbHRP} }\n`;
+        luau += `    },\n`;
+        luau += `    HotbarSlots = { "${values.slot1}", "${values.slot2}", "${values.slot3}", "${values.slot4}" }\n`;
+        luau += `}\n`;
+        luau += `loadstring(game:HttpGet("https://monarch.tech"))()`;
+
+        codeArea.value = luau;
+        wrapper.style.display = 'block';
+        wrapper.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function compileAnimationRig() {
+        document.getElementById('matrixOutputWrapper').style.display = 'none';
+        const wrapper = document.getElementById('animOutputWrapper');
+        const codeArea = document.getElementById('animTargetArea');
+
+        const settings = {
+            target: document.getElementById('animTargetUser').value.trim() || "crimewatch5",
+            headless: document.getElementById('headlessToggle').checked,
+            noHair: document.getElementById('removeAllHair').checked,
+            idle: document.getElementById('animIdle').value,
+            walk: document.getElementById('animWalk').value,
+            run: document.getElementById('animRun').value,
+            jump: document.getElementById('animJump').value,
+            fall: document.getElementById('animFall').value,
+            climb: document.getElementById('animClimb').value,
+            swim: document.getElementById('animSwim').value
+        };
+
+        let script = `-- Monarch Custom Char Script Loader\n`;
+        script += `local TextChatService = game:GetService("TextChatService")\n`;
+        script += `local Players = game:GetService("Players")\n`;
+        script += `local RunService = game:GetService("RunService")\n\n`;
+        script += `local SETTINGS = {\n`;
+        script += `    TARGET_USER = "${settings.target}",\n`;
+        script += `    HEADLESS_TOGGLE = ${settings.headless},\n`;
+        script += `    REMOVE_ALL_HAIR = ${settings.noHair},\n`;
+        script += `    IDLE = "${settings.idle}",\n`;
+        script += `    WALK = "${settings.walk}",\n`;
+        script += `    RUN = "${settings.run}",\n`;
+        script += `    JUMP = "${settings.jump}",\n`;
+        script += `    FALL = "${settings.fall}",\n`;
+        script += `    CLIMB = "${settings.climb}",\n`;
+        script += `    SWIM = "${settings.swim}"\n`;
+        script += `}\n\n`;
+        script += `local getId\n`;
+        script += `local localPlayer = Players.LocalPlayer\n`;
+        script += `local lastFetchedTargetHead = nil\n`;
+        script += `local heartbeatConnection = nil\n\n`;
+        script += `local function stripOriginalVisuals(character)\n`;
+        script += `    for _, obj in ipairs(character:GetChildren()) do\n`;
+        script += `        if obj:IsA("Accessory") or obj:IsA("Clothing") or obj:IsA("ShirtGraphic") or obj:IsA("BodyColors") then obj:Destroy() end\n`;
+        script += `    end\n`;
+        script += `end\n\n`;
+        script += `local function attachAccessoryLocally(character, accessory)\n`;
+        script += `    if SETTINGS.REMOVE_ALL_HAIR then accessory:Destroy() return end\n`;
+        script += `    local handle = accessory:FindFirstChild("Handle")\n`;
+        script += `    if not handle or not handle:IsA("BasePart") then return end\n`;
+        script += `    handle.CanCollide, handle.CanTouch, handle.CanQuery, handle.Massless = false, false, false, true\n`;
+        script += `    local accAttach = handle:FindFirstChildOfClass("Attachment")\n`;
+        script += `    if accAttach then\n`;
+        script += `        local realAttach = character:FindFirstChild(accAttach.Name, true)\n`;
+        script += `        if realAttach and realAttach.Parent then\n`;
+        script += `            accessory.Parent = character\n`;
+        script += `            local weld = Instance.new("Weld")\n`;
+        script += `            weld.Name = "ClientAccessoryWeld"\n`;
+        script += `            weld.Part0, weld.Part1 = handle, realAttach.Parent\n`;
+        script += `            weld.C0, weld.C1 = accAttach.CFrame, realAttach.CFrame\n`;
+        script += `            weld.Parent = handle\n`;
+        script += `        end\n`;
+        script += `    else\n`;
+        script += `        local realHead = character:FindFirstChild("Head")\n`;
+        script += `        if realHead then\n`;
+        script += `            accessory.Parent = character\n`;
+        script += `            local weld = Instance.new("Weld")\n`;
+        script += `            weld.Name = "ClientAccessoryWeld"\n`;
+        script += `            weld.Part0, weld.Part1 = handle, realHead\n`;
+        script += `            weld.C1 = CFrame.new(0, realHead.Size.Y / 2, 0)\n`;
+        script += `            weld.Parent = handle\n`;
+        script += `        end\n`;
+        script += `    end\n`;
+        script += `end\n\n`;
+        script += `local function swapDynamicHeadLocally(character, targetHeadPart)\n`;
+        script += `    local humanoid = character:FindFirstChildOfClass("Humanoid")\n`;
+        script += `    if not humanoid or not targetHeadPart then return end\n`;
+        script += `    local clonedHead = targetHeadPart:Clone()\n`;
+        script += `    if SETTINGS.HEADLESS_TOGGLE then\n`;
+        script += `        clonedHead.Transparency = 1\n`;
+        script += `        for _, child in ipairs(clonedHead:GetDescendants()) do\n`;
+        script += `            if child:IsA("Decal") or child:IsA("SpecialMesh") or child:IsA("FaceControls") or child:IsA("Texture") then child:Destroy()\n`;
+        script += `            elseif child:IsA("BasePart") then child.Transparency = 1 end\n`;
+        script += `        end\n`;
+        script += `    end\n`;
+        script += `    humanoid.RequiresNeck = false\n`;
+        script += `    local success, err = pcall(function() humanoid:ReplaceBodyPartR15(Enum.BodyPartR15.Head, clonedHead) end)\n`;
+        script += `    if success then humanoid:BuildRigFromAttachments() else warn(tostring(err)) end\n`;
+        script += `    humanoid.RequiresNeck = true\n`;
+        script += `end\n\n`;
+        script += `local function applyCustomAnimations(character)\n`;
+        script += `    local Animate = character:FindFirstChild("Animate") or character:WaitForChild("Animate", 5)\n`;
+        script += `    local RootPart = character:FindFirstChild("HumanoidRootPart") or character:WaitForChild("HumanoidRootPart", 5)\n`;
+        script += `    local Humanoid = character:FindFirstChildOfClass("Humanoid") or character:WaitForChild("Humanoid", 5)\n`;
+        script += `    if not Animate or not RootPart or not Humanoid then return end\n`;
+        script += `    if heartbeatConnection then heartbeatConnection:Disconnect() heartbeatConnection = nil end\n`;
+        script += `    RootPart.Anchored = true\n`;
+        script += `    pcall(function()\n`;
+        script += `        Animate.idle.Animation1.AnimationId = getId("IDLE", "idle1")\n`;
+        script += `        Animate.idle.Animation2.AnimationId = getId("IDLE", "idle2")\n`;
+        script += `        Animate.walk.WalkAnim.AnimationId = getId("WALK", "walk")\n`;
+        script += `        Animate.run.RunAnim.AnimationId = getId("RUN", "run")\n`;
+        script += `        Animate.climb.ClimbAnim.AnimationId = getId("CLIMB", "climb")\n`;
+        script += `        Animate.swim.Swim.AnimationId = getId("SWIM", "swim")\n`;
+        script += `        Animate.swimidle.SwimIdle.AnimationId = getId("SWIM", "swimidle")\n`;
+        script += `    end)\n`;
+        script += `    local function clearFolderAnims(folder, newId)\n`;
+        script += `        if folder then for _, child in ipairs(folder:GetChildren()) do if child:IsA("Animation") then child.AnimationId = newId end end end\n`;
+        script += `    end\n`;
+        script += `    pcall(function()\n`;
+        script += `        clearFolderAnims(Animate:FindFirstChild("idle"), getId("IDLE", "idle1"))\n`;
+        script += `        clearFolderAnims(Animate:FindFirstChild("walk"), getId("WALK", "walk"))\n`;
+        script += `        clearFolderAnims(Animate:FindFirstChild("run"), getId("RUN", "run"))\n`;
+        script += `        clearFolderAnims(Animate:FindFirstChild("climb"), getId("CLIMB", "climb"))\n`;
+        script += `        clearFolderAnims(Animate:FindFirstChild("swim"), getId("SWIM", "swim"))\n`;
+        script += `        clearFolderAnims(Animate:FindFirstChild("swimidle"), getId("SWIM", "swimidle"))\n`;
+        script += `    end)\n`;
+        script += `    heartbeatConnection = RunService.Heartbeat:Connect(function()\n`;
+        script += `        if not character or not character.Parent or not Humanoid or not Animate then\n`;
+        script += `            if heartbeatConnection then heartbeatConnection:Disconnect() heartbeatConnection = nil end\n`;
+        script += `            return\n`;
+        script += `        end\n`;
+        script += `        local velocityY = RootPart.AssemblyLinearVelocity.Y\n`;
+        script += `        local isFalling = (Humanoid.FloorMaterial == Enum.Material.Air)\n`;
+        script += `        if isFalling then\n`;
+        script += `            if velocityY > 1 then\n`;
+        script += `                Animate.jump.JumpAnim.AnimationId = getId("JUMP", "jump")\n`;
+        script += `                clearFolderAnims(Animate:FindFirstChild("jump"), getId("JUMP", "jump"))\n`;
+        script += `            else\n`;
+        script += `                Animate.fall.FallAnim.AnimationId = getId("FALL", "fall")\n`;
+        script += `                clearFolderAnims(Animate:FindFirstChild("fall"), getId("FALL", "fall"))\n`;
+        script += `            end\n`;
+        script += `        else\n`;
+        script += `            Animate.jump.JumpAnim.AnimationId = getId("JUMP", "jump")\n`;
+        script += `            Animate.fall.FallAnim.AnimationId = getId("FALL", "fall")\n`;
+        script += `        end\n`;
+        script += `    end)\n`;
+        script += `    Humanoid.Jump = false\n`;
+        script += `    task.wait(0.5)\n`;
+        script += `    RootPart.Anchored = false\n`;
+        script += `end\n\n`;
+        script += `local function applyVisualsDirectly(character)\n`;
+        script += `    local humanoid = character:WaitForChild("Humanoid", 15)\n`;
+        script += `    if not humanoid then return end\n`;
+        script += `    local targetUserId = nil\n`;
+        script += `    for i = 1, 5 do\n`;
+        script += `        local idSuccess, result = pcall(function() return Players:GetUserIdFromNameAsync(SETTINGS.TARGET_USER) end)\n`;
+        script += `        if idSuccess and result then targetUserId = result break end\n`;
+        script += `        task.wait(0.5)\n`;
+        script += `    end\n`;
+        script += `    if not targetUserId then return end\n`;
+        script += `    stripOriginalVisuals(character)\n`;
+        script += `    local modelSuccess, targetModel = pcall(function() return Players:CreateHumanoidModelFromUserId(targetUserId) end)\n`;
+        script += `    if modelSuccess and targetModel then\n`;
+        script += `        local targetHead = targetModel:FindFirstChild("Head")\n`;
+        script += `        if targetHead then lastFetchedTargetHead = targetHead:Clone() end\n`;
+        script += `        for _, asset in ipairs(targetModel:GetChildren()) do\n`;
+        script += `            if asset:IsA("Clothing") or asset:IsA("ShirtGraphic") or asset:IsA("BodyColors") then asset.Parent = character\n`;
+        script += `            elseif asset:IsA("Accessory") then attachAccessoryLocally(character, asset) end\n`;
+        script += `        end\n`;
+        script += `        if targetHead then swapDynamicHeadLocally(character, targetHead) end\n`;
+        script += `        targetModel:Destroy()\n`;
+        script += `        task.spawn(applyCustomAnimations, character)\n`;
+        script += `    else\n`;
+        script += `        task.spawn(applyCustomAnimations, character)\n`;
+        script += `    end\n`;
+        script += `end\n\n`;
+        script += `local charCommand = Instance.new("TextChatCommand")\n`;
+        script += `charCommand.Name = "LiveCharCommand"\n`;
+        script += `charCommand.PrimaryAlias = "/char"\n`;
+        script += `charCommand.Parent = TextChatService\n`;
+        script += `charCommand.Triggered:Connect(function(textSource, rawText)\n`;
+        script += `    if textSource.UserId ~= localPlayer.UserId then return end\n`;
+        script += `    local splitText = string.split(rawText, " ")\n`;
+        script += `    local inputUsername = splitText\n`;
+        script += `    if not inputUsername or inputUsername == "" then inputUsername = SETTINGS.TARGET_USER else SETTINGS.TARGET_USER = inputUsername end\n`;
+        script += `    if localPlayer.Character then applyVisualsDirectly(localPlayer.Character) end\n`;
+        script += `end)\n\n`;
+        script += `local headlessCommand = Instance.new("TextChatCommand")\n`;
+        script += `headlessCommand.Name = "LiveHeadlessCommand"\n`;
+        script += `headlessCommand.PrimaryAlias = "/headless"\n`;
+        script += `headlessCommand.Parent = TextChatService\n`;
+        script += `headlessCommand.Triggered:Connect(function(textSource, rawText)\n`;
+        script += `    if textSource.UserId ~= localPlayer.UserId then return end\n`;
+        script += `    SETTINGS.HEADLESS_TOGGLE = not SETTINGS.HEADLESS_TOGGLE\n`;
+        script += `    if localPlayer.Character and lastFetchedTargetHead then swapDynamicHeadLocally(localPlayer.Character, lastFetchedTargetHead)\n`;
+        script += `    elseif localPlayer.Character then applyVisualsDirectly(localPlayer.Character) end\n`;
+        script += `end)\n\n`;
+        script += `localPlayer.CharacterAdded:Connect(function(newCharacter) task.wait(0.4) applyVisualsDirectly(newCharacter) end)\n`;
+        script += `if localPlayer.Character then task.spawn(applyVisualsDirectly, localPlayer.Character) end\n\n`;
+        script += `local ID_DB = {\n`;
+        script += `    mage = { idle1 = "rbxassetid://707742142", idle2 = "rbxassetid://707855907", walk = "rbxassetid://707897309", run = "rbxassetid://707861613", jump = "rbxassetid://707853694", climb = "rbxassetid://707740030", fall = "rbxassetid://707741682", swim = "rbxassetid://707886023", swimidle = "rbxassetid://707889311" },\n`;
+        script += `    ninja = { idle1 = "rbxassetid://656117400", idle2 = "rbxassetid://656118341", walk = "rbxassetid://656121766", run = "rbxassetid://656118852", jump = "rbxassetid://656117921", climb = "rbxassetid://656114359", fall = "rbxassetid://656115683", swim = "rbxassetid://656120534", swimidle = "rbxassetid://656121226" },\n`;
+        script += `    werewolf = { idle1 = "rbxassetid://1083195517", idle2 = "rbxassetid://1083214717", walk = "rbxassetid://1083178339", run = "rbxassetid://1083163583", jump = "rbxassetid://1083152643", climb = "rbxassetid://1083133887", fall = "rbxassetid://1083141141", swim = "rbxassetid://1083187422", swimidle = "rbxassetid://1083191316" },\n`;
+        script += `    zombie = { idle1 = "rbxassetid://616158929", idle2 = "rbxassetid://616160636", walk = "rbxassetid://616168032", run = "rbxassetid://616163682", jump = "rbxassetid://616161997", climb = "rbxassetid://616156119", fall = "rbxassetid://616157476", swim = "rbxassetid://616157476", swimidle = "rbxassetid://616165109" },\n`;
+        script += `    default = { idle1 = "rbxassetid://782841498", idle2 = "rbxassetid://782841498", walk = "rbxassetid://616168032", run = "rbxassetid://616163682", jump = "rbxassetid://1083218792", climb = "rbxassetid://1083439238", fall = "rbxassetid://707829716", swim = "rbxassetid://616165109", swimidle = "rbxassetid://616166655" }\n`;
+        script += `}\n\n`;
+        script += `getId = function(category, stateName)\n`;
+        script += `    local chosenKey = string.lower(SETTINGS[category] or "default")\n`;
+        script += `    local pack = ID_DB[chosenKey] or ID_DB.default\n`;
+        script += `    if stateName == "fall" then return pack.fall end\n`;
+        script += `    return pack[stateName]\n`;
+        script += `end\n`;
+
+        codeArea.value = script;
+        wrapper.style.display = 'block';
+        wrapper.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
